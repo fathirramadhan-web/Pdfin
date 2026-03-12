@@ -1,0 +1,14 @@
+# Build artifacts & compiled APK
+/target
+/base
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

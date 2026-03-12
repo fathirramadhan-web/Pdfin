@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pdfin — Semua Alat PDF &amp; Dokumen</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Navigation Rail (Tablet / Desktop >= 640px) -->
+    <aside class="nav-rail" aria-label="Navigasi utama">
+      <div class="rail-top">
+        <button type="button" class="icon-circle-btn" id="railMenuBtn" title="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button type="button" class="rail-avatar-btn" id="railAvatarBtn" title="Workspace Lokal">
+          <img src="/icon.png" alt="Pdfin" />
+        </button>
+        <div class="rail-divider"></div>
+      </div>
+
+      <nav class="rail-items">
+        <button type="button" class="rail-item" data-tab="home">
+          <span class="rail-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          </span>
+          <span class="rail-label">Home</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="files">
+          <span class="rail-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </span>
+          <span class="rail-label">Files</span>
+        </button>
+        <button type="button" class="rail-item active" data-tab="tools">
+          <span class="rail-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+          </span>
+          <span class="rail-label">Tools</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="scanner">
+          <span class="rail-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>
+          </span>
+          <span class="rail-label">Scanner</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="settings">
+          <span class="rail-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </span>
+          <span class="rail-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="rail-bottom">
+        <button type="button" class="pro-badge-fab" id="railProBtn" title="Status Mesin Rust Lokal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 6l5.5 4.5L12 4l3.5 6.5L21 6l-2 10H5zm0 2h14v2H5v-2z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-shell">
+      <!-- Top App Bar -->
+      <header class="topbar" id="mainTopbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-circle-btn mobile-only" id="mobileMenuBtn" title="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <a href="#/tools" class="brand-lockup" id="brandHomeLink">
+            <img src="/icon.png" alt="Pdfin Logo" class="brand-img" />
+            <span class="brand-word">Pdf<span>in</span></span>
+          </a>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-circle-btn" id="openSearchBtn" title="Cari alat &amp; file">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn" id="toggleToolsViewBtn" title="Ubah Tampilan Grid / Daftar">
+            <svg id="viewToggleIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn" id="themeQuickBtn" title="Mode Terang / Gelap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Pages Container -->
+      <main class="tab-content" id="tabContent">
+        <!-- TAB: HOME -->
+        <section id="tab-home" class="tab-page hidden">
+          <div class="home-ambient" aria-hidden="true">
+            <span class="blob blob-coral"></span>
+            <span class="blob blob-sky"></span>
+            <span class="blob blob-lavender"></span>
+          </div>
+
+          <div class="home-section">
+            <div class="section-head">
+              <h2>File Terbaru</h2>
+              <button type="button" class="text-action-btn" id="homeOpenAllFilesBtn">Lihat Semua</button>
+            </div>
+            <div class="chip-row" id="homeFolderChips">
+              <button type="button" class="filter-chip active" data-hfilter="all">Semua</button>
+              <button type="button" class="filter-chip" data-hfilter="processed">Diproses</button>
+              <button type="button" class="filter-chip" data-hfilter="uploads">Diunggah</button>
+              <button type="button" class="filter-chip" data-hfilter="scans">Pindaian</button>
+            </div>
+            <div class="recent-carousel" id="recentCarousel"></div>
+          </div>
+
+          <div class="home-section">
+            <div class="section-head">
+              <h2>Favorit <span class="fav-heart">&#9829;</span></h2>
+            </div>
+            <div id="favoritesList" class="favorites-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: FILES -->
+        <section id="tab-files" class="tab-page hidden">
+          <!-- Root Storage View -->
+          <div id="filesRootView">
+            <div class="files-group-title">Penyimpanan Saya</div>
+            <div class="storage-grid">
+              <button type="button" class="storage-card" data-folder="uploads">
+                <span class="storage-ico ico-blue">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </span>
+                <span class="storage-name">File Perangkat</span>
+                <span class="storage-count" id="countUploads">0</span>
+              </button>
+              <button type="button" class="storage-card" data-folder="processed">
+                <span class="storage-ico ico-emerald">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="m9 15 2 2 4-4"/></svg>
+                </span>
+                <span class="storage-name">File Diproses</span>
+                <span class="storage-count" id="countProcessed">0</span>
+              </button>
+              <button type="button" class="storage-card" data-folder="scans">
+                <span class="storage-ico ico-amber">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>
+                </span>
+                <span class="storage-name">Hasil Pindai</span>
+                <span class="storage-count" id="countScans">0</span>
+              </button>
+              <button type="button" class="storage-card" id="importFilesShortcut">
+                <span class="storage-ico ico-red">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </span>
+                <span class="storage-name">Impor File Baru</span>
+                <span class="storage-count">+</span>
+              </button>
+            </div>
+
+            <div class="files-group-title" style="margin-top:26px">Akses Cepat &amp; Lainnya</div>
+            <div class="storage-grid">
+              <button type="button" class="storage-card" data-folder="favorites">
+                <span class="storage-ico ico-rose">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.2-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.2 12C19 16.5 12 21 12 21Z"/></svg>
+                </span>
+                <span class="storage-name">Favorit</span>
+                <span class="storage-count" id="countFavorites">0</span>
+              </button>
+              <button type="button" class="storage-card" data-folder="bin">
+                <span class="storage-ico ico-slate">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </span>
+                <span class="storage-name">Tempat Sampah (Bin)</span>
+                <span class="storage-count" id="countBin">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Folder Browser View -->
+          <div id="filesFolderView" class="hidden">
+            <div class="subpage-bar">
+              <button type="button" class="icon-circle-btn" id="filesBackRootBtn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <h2 id="folderViewTitle">Semua File</h2>
+              <div style="flex:1"></div>
+              <button type="button" class="icon-circle-btn" id="folderSortBtn" title="Urutkan">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg>
+              </button>
+              <button type="button" class="icon-circle-btn hidden" id="emptyBinBtn" title="Kosongkan Tempat Sampah" style="color:var(--primary)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              </button>
+            </div>
+            <div class="chip-row" id="folderTypeChips">
+              <button type="button" class="filter-chip active" data-ftype="all">Semua File</button>
+              <button type="button" class="filter-chip" data-ftype="pdf">PDF</button>
+              <button type="button" class="filter-chip" data-ftype="image">Gambar</button>
+              <button type="button" class="filter-chip" data-ftype="office">Dokumen</button>
+            </div>
+            <div id="folderFilesContainer" class="folder-files-list"></div>
+          </div>
+
+          <button type="button" class="red-fab" id="filesImportFab" title="Impor File">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input type="file" id="vaultImportInput" multiple hidden />
+        </section>
+
+        <!-- TAB: TOOLS -->
+        <section id="tab-tools" class="tab-page">
+          <div class="tools-cat-bar" id="toolsQuickCats">
+            <button type="button" class="filter-chip active" data-tcat="all">Semua (30)</button>
+            <button type="button" class="filter-chip" data-tcat="organize">Atur PDF</button>
+            <button type="button" class="filter-chip" data-tcat="optimize">Optimalkan</button>
+            <button type="button" class="filter-chip" data-tcat="to-pdf">Ke PDF</button>
+            <button type="button" class="filter-chip" data-tcat="from-pdf">Dari PDF</button>
+            <button type="button" class="filter-chip" data-tcat="edit">Edit PDF</button>
+            <button type="button" class="filter-chip" data-tcat="security">Keamanan</button>
+            <button type="button" class="filter-chip" data-tcat="image">Alat Gambar</button>
+          </div>
+
+          <div id="toolsGridContainer" class="ilove-tools-grid"></div>
+          <div id="toolsListContainer" class="ilove-tools-list hidden"></div>
+        </section>
+
+        <!-- TAB: SCANNER -->
+        <section id="tab-scanner" class="tab-page hidden">
+          <div class="scanner-mode-cards">
+            <button type="button" class="scan-tab-card active" data-scantab="images">
+              <span class="scan-card-ico ico-emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </span>
+              <span>Gambar Pindaian</span>
+            </button>
+            <button type="button" class="scan-tab-card" data-scantab="pdfs">
+              <span class="scan-card-ico ico-sky">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M9 13h6M9 17h4"/></svg>
+              </span>
+              <span>PDF Hasil Pindai</span>
+            </button>
+          </div>
+
+          <div id="scannerEmptyState" class="empty-illustration-box">
+            <svg width="110" height="90" viewBox="0 0 120 100" fill="none">
+              <circle cx="24" cy="24" r="6" stroke="#CBD5E1" stroke-width="2"/>
+              <rect x="50" y="20" width="44" height="54" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="2"/>
+              <rect x="56" y="28" width="14" height="12" rx="2" fill="#FFF"/>
+              <rect x="74" y="28" width="14" height="12" rx="2" fill="#FFF"/>
+              <rect x="56" y="44" width="14" height="12" rx="2" fill="#FFF"/>
+              <rect x="74" y="44" width="14" height="12" rx="2" fill="#FFF"/>
+              <line x1="16" y1="84" x2="104" y2="84" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>Belum ada file pindaian</h3>
+            <p>Ketuk tombol kamera merah di kanan bawah untuk memindai dokumen atau foto.</p>
+          </div>
+
+          <div id="scannerWorkspace" class="scanner-workspace hidden">
+            <div class="scanner-actions-bar">
+              <div class="chip-row" style="margin:0">
+                <button type="button" class="filter-chip active" data-scanfilter="original">Asli</button>
+                <button type="button" class="filter-chip" data-scanfilter="bw">Dokumen B&amp;W</button>
+                <button type="button" class="filter-chip" data-scanfilter="enhance">Tingkatkan Kontras</button>
+              </div>
+              <button type="button" class="btn-primary-pill" id="scannerConvertPdfBtn">Buat PDF dari Pindaian</button>
+            </div>
+            <div id="scannerItemsGrid" class="scanner-grid"></div>
+          </div>
+
+          <label class="red-fab" for="scannerCameraInput" title="Pindai Dokumen">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>
+          </label>
+          <input type="file" id="scannerCameraInput" accept="image/*" capture="environment" multiple hidden />
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="tab-page hidden">
+          <div class="settings-profile-card">
+            <img src="/icon.png" alt="Pdfin" class="settings-avatar-img" />
+            <div>
+              <h3>Pdfin Local Workspace</h3>
+              <p>Mesin Rust Lokal &bull; Tanpa Batas Tugas</p>
+            </div>
+          </div>
+
+          <div class="settings-section-lbl">Preferensi</div>
+          <div class="settings-row">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+            <div class="s-text"><strong>Mode Gelap (Dark Mode)</strong><span>Ubah tampilan ke tema gelap nyaman mata</span></div>
+            <label class="switch">
+              <input type="checkbox" id="darkModeSwitch" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg></span>
+            <div class="s-text"><strong>Simpan Otomatis ke File</strong><span>Simpan setiap hasil proses ke tab Files</span></div>
+            <label class="switch">
+              <input type="checkbox" id="autoSaveSwitch" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/></svg></span>
+            <div class="s-text"><strong>Ukuran Kertas Default</strong><span>Untuk Image to PDF &amp; Create PDF</span></div>
+            <select id="prefPageSize" class="inline-select">
+              <option value="a4">A4</option>
+              <option value="letter">Letter</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M7 12h10"/></svg></span>
+            <div class="s-text"><strong>Bahasa OCR Default</strong><span>Bahasa pengenalan teks pindai</span></div>
+            <select id="prefOcrLang" class="inline-select">
+              <option value="eng,ind">English + Indonesia</option>
+              <option value="eng">English</option>
+              <option value="ind">Indonesia</option>
+            </select>
+          </div>
+
+          <div class="settings-section-lbl">Lainnya</div>
+          <button type="button" class="settings-row clickable" id="openWelcomeGuideBtn">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <div class="s-text"><strong>Buka Panduan Pengguna (PDF)</strong><span>Lihat dokumen panduan di Penampil PDF</span></div>
+            <span class="s-chev">&rsaquo;</span>
+          </button>
+          <button type="button" class="settings-row clickable" id="clearVaultBtn">
+            <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span>
+            <div class="s-text"><strong>Bersihkan Penyimpanan Sementara</strong><span>Hapus semua file tersimpan di aplikasi</span></div>
+            <span class="s-chev">&rsaquo;</span>
+          </button>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar (Mobile < 640px) -->
+      <nav class="bottom-nav" aria-label="Navigasi bawah">
+        <button type="button" class="bnav-item" data-tab="home">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="bnav-item" data-tab="files">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Files</span>
+        </button>
+        <button type="button" class="bnav-item active" data-tab="tools">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+          <span>Tools</span>
+        </button>
+        <button type="button" class="bnav-item" data-tab="scanner">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>
+          <span>Scanner</span>
+        </button>
+        <button type="button" class="bnav-item" data-tab="settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- TOOL FLOW OVERLAY (Picker -> Options / Visual Editor -> Progress -> Result) -->
+  <section id="toolOverlay" class="fullscreen-overlay hidden">
+    <header class="subpage-bar">
+      <button type="button" class="icon-circle-btn" id="toolCloseBtn" title="Kembali">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h2 id="toolOverlayTitle">Pilih File</h2>
+      <div style="flex:1"></div>
+      <button type="button" class="icon-circle-btn hidden" id="toolExtraActionBtn" title="Reset">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </header>
+
+    <!-- Stage 1: iLovePDF-style File Picker -->
+    <div id="toolPickerStage" class="tool-stage">
+      <div class="picker-body">
+        <div class="picker-drop-card" id="pickerDropzone">
+          <div class="picker-tool-badge" id="pickerToolIcon"></div>
+          <h3 id="pickerToolName">Merge PDF</h3>
+          <p id="pickerToolDesc">Pilih file dari perangkat atau dari penyimpanan Pdfin di bawah.</p>
+          <label class="btn-primary-pill" for="toolFileInput">
+            <span id="pickerSelectBtnText">Pilih dari Perangkat</span>
+          </label>
+          <input type="file" id="toolFileInput" hidden />
+          <div class="picker-accept-hint" id="pickerAcceptHint">.pdf</div>
+        </div>
+
+        <div class="picker-vault-head">
+          <h4>File Tersimpan di Pdfin</h4>
+          <span id="pickerVaultCount">0 file</span>
+        </div>
+        <div id="pickerVaultList" class="picker-vault-grid"></div>
+      </div>
+
+      <div class="picker-bottom-bar">
+        <div class="picker-sel-text" id="pickerSelectedInfo">0 File dipilih</div>
+        <button type="button" class="cta-red-btn" id="pickerNextBtn" disabled>Lanjut</button>
+      </div>
+    </div>
+
+    <!-- Stage 2: Tool Options & Visual Workspaces -->
+    <div id="toolOptionsStage" class="tool-stage hidden">
+      <div class="options-scroll" id="toolOptionsScroll">
+        <div id="toolVisualArea" class="tool-visual-area hidden"></div>
+        <div id="toolFormArea" class="tool-form-area"></div>
+      </div>
+      <div class="options-footer">
+        <div id="toolErrorBanner" class="error-banner hidden"></div>
+        <button type="button" class="cta-red-btn" id="toolRunBtn">
+          <span id="toolRunBtnText">Proses PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage 3: Circular Progress (Uploading / Processing Ring) -->
+    <div id="toolProgressStage" class="tool-stage centered-stage hidden">
+      <div class="progress-ring-wrap">
+        <svg viewBox="0 0 120 120" class="progress-ring-svg">
+          <circle cx="60" cy="60" r="52" class="ring-bg" />
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="progressRingCircle" />
+        </svg>
+        <div class="progress-pct" id="progressPctText">0%</div>
+      </div>
+      <h3 id="progressStatusTitle">Memproses di Mesin Rust...</h3>
+      <p class="muted-sub">Ditenagai Pdfin Native Engine</p>
+    </div>
+
+    <!-- Stage 4: Process Finished -->
+    <div id="toolResultStage" class="tool-stage centered-stage hidden">
+      <div class="finished-check-circle">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2 class="finished-title">Proses selesai</h2>
+      <p id="finishedMeta" class="finished-meta"></p>
+      <div id="finishedStatsRow" class="finished-stats hidden"></div>
+
+      <div class="finished-actions">
+        <button type="button" class="cta-red-btn" id="goToFileBtn">Buka File</button>
+        <div class="finished-secondary-row">
+          <a id="downloadOutBtn" class="btn-outline-pill" download>Unduh</a>
+          <button type="button" class="btn-outline-pill" id="shareOutBtn">Bagikan</button>
+        </div>
+      </div>
+
+      <div id="chainToolsRow" class="chain-row hidden">
+        <span class="chain-lbl">Lanjutkan proses ke alat lain:</span>
+        <div id="chainChips" class="chain-chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF VIEWER OVERLAY -->
+  <section id="pdfViewerOverlay" class="fullscreen-overlay hidden">
+    <header class="viewer-topbar">
+      <button type="button" class="icon-circle-btn" id="viewerCloseBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h2 id="viewerTitle" class="viewer-title">Dokumen.pdf</h2>
+      <button type="button" class="icon-circle-btn" id="viewerSearchBtn" title="Cari teks di PDF">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn" id="viewerReaderModeBtn" title="Mode Baca Gelap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn" id="viewerEditBtn" title="Edit PDF">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn" id="viewerMoreBtn" title="Menu Lainnya">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+      </button>
+    </header>
+
+    <div id="viewerSearchBar" class="viewer-search-bar hidden">
+      <input type="search" id="viewerSearchInput" placeholder="Cari kata di dalam PDF..." />
+      <button type="button" class="btn-primary-sm" id="viewerSearchGoBtn">Cari</button>
+      <span id="viewerSearchStatus" class="viewer-search-status"></span>
+    </div>
+
+    <div class="viewer-canvas-area" id="viewerCanvasArea">
+      <div class="viewer-zoom-bar">
+        <button type="button" class="mini-pill-btn" id="viewerZoomOut">&minus;</button>
+        <span id="viewerZoomLbl">100%</span>
+        <button type="button" class="mini-pill-btn" id="viewerZoomIn">+</button>
+      </div>
+      <div class="viewer-page-wrap" id="viewerPageWrap">
+        <img id="viewerPageImg" alt="Halaman PDF" />
+      </div>
+      <div class="viewer-page-pill" id="viewerPagePill">1 dari 1</div>
+    </div>
+
+    <div class="viewer-thumb-strip" id="viewerThumbStrip"></div>
+  </section>
+
+  <!-- SIGNATURE PAD MODAL (iLovePDF Style) -->
+  <div id="signPadModal" class="modal hidden">
+    <div class="modal-backdrop" id="signPadBackdrop"></div>
+    <div class="sign-modal-sheet">
+      <div class="subpage-bar">
+        <button type="button" class="icon-circle-btn" id="closeSignPadBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <h2>Tanda Tangan PDF</h2>
+      </div>
+      <div class="sign-pad-surface">
+        <canvas id="sigPadCanvas" width="760" height="440"></canvas>
+        <div class="sign-baseline">Silakan tanda tangan di atas garis ini</div>
+        <label class="sign-archive-check">
+          <input type="checkbox" id="sigArchiveCheck" checked />
+          <span>Simpan tanda tangan untuk digunakan kembali</span>
+        </label>
+      </div>
+      <div class="sign-pad-footer">
+        <div class="ink-dots">
+          <button type="button" class="ink-dot active" data-color="#111827" style="background:#111827" title="Hitam"></button>
+          <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Biru"></button>
+          <button type="button" class="ink-dot" data-color="#64748b" style="background:#64748b" title="Abu-abu"></button>
+          <label class="btn-outline-sm" for="sigImgUpload" style="margin-left:8px">Unggah PNG</label>
+          <input type="file" id="sigImgUpload" accept="image/png,image/jpeg" hidden />
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="button" class="text-danger-btn" id="clearSigPadBtn">Hapus</button>
+          <button type="button" class="red-fab-sm" id="confirmSigPadBtn" title="Gunakan Tanda Tangan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="navDrawer" class="drawer hidden">
+    <div class="drawer-backdrop" id="navDrawerBackdrop"></div>
+    <aside class="drawer-panel left-drawer">
+      <div class="drawer-profile-card">
+        <img src="/icon.png" alt="Pdfin" />
+        <div>
+          <strong>Pdfin Studio</strong>
+          <span>Offline &bull; Tanpa Batas</span>
+        </div>
+      </div>
+      <div class="drawer-section-lbl">Pdfin</div>
+      <div class="drawer-nav-list">
+        <button type="button" class="drawer-nav-btn" data-tab="home">Home</button>
+        <button type="button" class="drawer-nav-btn" data-tab="files">Files</button>
+        <button type="button" class="drawer-nav-btn active" data-tab="tools">Tools</button>
+        <button type="button" class="drawer-nav-btn" data-tab="scanner">Scanner</button>
+        <button type="button" class="drawer-nav-btn" data-tab="settings">Settings</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="searchModal" class="modal hidden">
+    <div class="modal-backdrop" id="searchModalBackdrop"></div>
+    <div class="search-fullscreen-card">
+      <div class="search-top-row">
+        <button type="button" class="icon-circle-btn" id="closeSearchModalBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <input type="search" id="modalSearchInput" placeholder="Cari alat PDF, gambar, atau file tersimpan..." autocomplete="off" />
+      </div>
+      <div id="modalSearchResults" class="search-results-body"></div>
+    </div>
+  </div>
+
+  <!-- FILE ACTION SHEET MODAL -->
+  <div id="fileActionSheet" class="modal hidden">
+    <div class="modal-backdrop" id="fileActionBackdrop"></div>
+    <div class="action-sheet-card" id="fileActionContent"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
