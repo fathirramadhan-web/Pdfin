@@ -5,25 +5,25 @@
 <h1 align="center">Pdfin</h1>
 
 <p align="center">
-  Studio dokumen PDF &amp; gambar <strong>100% lokal (offline)</strong> untuk Android dan Desktop Web dengan antarmuka Material 3 serta mesin pemrosesan <strong>Rust Native</strong>.
+  A <strong>100% local (offline)</strong> PDF &amp; image document studio for Android and Desktop Web, featuring a Material 3 interface and a <strong>Rust Native</strong> processing engine.
 </p>
 
 ---
 
-## Ringkasan Proyek
+## Project Overview
 
-**Pdfin** adalah aplikasi utilitas dokumen lengkap yang memproses seluruh file PDF, Office, teks, dan gambar langsung di perangkat pengguna tanpa mengirim dokumen ke server eksternal. Antarmuka dibangun dengan UI responsif (Bottom Navigation di layar ponsel portrait dan Left Navigation Rail di layar lebar/landscape) serta terintegrasi dengan Android `WebView` dan jembatan native Java (`PdfinAndroid`).
+**Pdfin** is an all-in-one document utility app that processes PDF, Office, text, and image files directly on the user's device without uploading documents to external servers. The interface is built with a responsive UI (Bottom Navigation on portrait phone screens and Left Navigation Rail on wide/landscape screens), integrated with Android `WebView` and a native Java bridge (`PdfinAndroid`).
 
-### Fitur Utama
-- **30 Alat PDF & Gambar Terintegrasi**: Gabung, pisah, kompres, atur halaman, konversi Office/HTML/Markdown/JPG, edit kanvas, tanda tangan digital, proteksi/buka kunci kata sandi, OCR, PDF/A, crop visual, hingga utilitas gambar.
-- **Built-in PDF Viewer**: Pratinjau halaman, zoom in/out, strip thumbnail halaman, pencarian teks langsung di dalam PDF (`/api/pdf/search-text`), dan Mode Malam Pembaca (*Reader Night Mode*).
-- **File Vault Lokal (`IndexedDB`)**: Pengelolaan `File Perangkat`, `File Diproses`, `Hasil Pindai`, `Favorit`, pencarian global, filter/urutkan, ubah nama, serta `Tempat Sampah (Bin)` dengan fitur pulihkan & hapus permanen.
-- **Alur Chaining Alat**: Hasil dari satu alat (misalnya *Create PDF* → *Merge* → *Compress* → *Edit* → *Sign* → *Protect*) dapat langsung diteruskan ke alat berikutnya tanpa unggah ulang.
-- **Mode Terang & Gelap (Dark Mode)** serta **Pemindai Dokumen** melalui pemilih media/kamera Android.
+### Key Features
+- **30 Integrated PDF & Image Tools**: Merge, split, compress, organize pages, convert Office/HTML/Markdown/JPG, canvas editing, digital signatures, password protection/unlocking, OCR, PDF/A, visual cropping, and image utilities.
+- **Built-in PDF Viewer**: Page preview, zoom in/out, page thumbnail strip, in-document text search (`/api/pdf/search-text`), and Reader Night Mode.
+- **Local File Vault (`IndexedDB`)**: Manage `Device Files`, `Processed Files`, `Scans`, `Favorites`, global search, filter/sort controls, rename, and `Trash (Bin)` with restore and permanent delete actions.
+- **Tool Chaining Workflow**: Output from one tool (for example, *Create PDF* → *Merge* → *Compress* → *Edit* → *Sign* → *Protect*) can be passed directly into the next tool without re-uploading.
+- **Light & Dark Mode** and **Document Scanner** via the Android media/camera picker.
 
 ---
 
-## Galeri Screenshot
+## Screenshots Gallery
 
 | Tools (Light) | Tools (Dark) | Home | Files Vault | Settings |
 | :---: | :---: | :---: | :---: | :---: |
@@ -35,151 +35,151 @@
 
 ---
 
-## Arsitektur Sistem
+## System Architecture
 
-Pdfin menggunakan arsitektur **Hybrid Rust + WebView**:
+Pdfin uses a **Hybrid Rust + WebView** architecture:
 
 ```text
 +-------------------------------------------------------------------+
 |                     Android Shell (MainActivity)                   |
-|  - Memanggil JNI Java_com_pdfin_app_MainActivity_startServer()     |
-|  - Membuka WebView ke http://127.0.0.1:<ephemeral_port>/           |
-|  - Bridge JS <-> Java: PdfinAndroid.saveFile / shareFile           |
-|  - Tombol Back Android -> window.__pdfinHandleBack()               |
+|  - Calls JNI Java_com_pdfin_app_MainActivity_startServer()         |
+|  - Loads WebView at http://127.0.0.1:<ephemeral_port>/             |
+|  - JS <-> Java Bridge: PdfinAndroid.saveFile / shareFile           |
+|  - Android Back button -> window.__pdfinHandleBack()               |
 +---------------------------------+---------------------------------+
                                   | HTTP (127.0.0.1) & Multipart API
                                   v
 +-------------------------------------------------------------------+
 |                   Frontend SPA (static/index.html)                |
 |  - static/index.html, static/styles.css, static/app.js             |
-|  - State tab, workspace visual (Edit/Crop/Sign/Organize/Viewer)    |
-|  - Penyimpanan file lokal di IndexedDB (PdfinVault)                |
+|  - Tab state, visual workspaces (Edit/Crop/Sign/Organize/Viewer)   |
+|  - Local file storage in IndexedDB (PdfinVault)                    |
 +---------------------------------+---------------------------------+
-                                  | fetch("/api/...") [limit 150 MB]
+                                  | fetch("/api/...") [150 MB limit]
                                   v
 +-------------------------------------------------------------------+
-|                  Backend Rust Native (Axum + Tokio)               |
+|                  Rust Native Backend (Axum + Tokio)               |
 |  - Embedded static assets (include_str! / include_bytes!)          |
-|  - Engine PDF & Gambar: lopdf, hayro, image, docx-rs, calamine,    |
+|  - PDF & Image Engine: lopdf, hayro, image, docx-rs, calamine,     |
 |    rust_xlsxwriter, pulldown-cmark, zip, flate2, quick-xml         |
 +-------------------------------------------------------------------+
 ```
 
-### Mengapa Menggunakan HTML, CSS, dan JS?
-- **HTML (`static/index.html`)** mendefinisikan struktur UI seluruh tab, drawer, modal, dan workspace editor.
-- **CSS (`static/styles.css`)** mengatur tema Material 3, mode gelap/terang, serta layout responsif antara portrait (*Bottom Nav*) dan landscape (*Left Rail*).
-- **JavaScript (`static/app.js`)** mengelola interaksi kanvas (coretan pena, tanda tangan, crop box, urutan halaman), penyimpanan lokal `IndexedDB`, komunikasi API ke backend Rust lokal, serta integrasi ke Android native bridge.
-- Pada build Android (`build_app(true)`), seluruh aset statis ditanamkan langsung ke dalam library `libpdfin_android.so` sehingga aplikasi tetap berjalan penuh tanpa server eksternal maupun koneksi internet.
+### Why HTML, CSS, and JS?
+- **HTML (`static/index.html`)** defines the UI structure across all tabs, drawer, modals, and editor workspaces.
+- **CSS (`static/styles.css`)** handles Material 3 styling, light/dark themes, and responsive adaptation between portrait (*Bottom Nav*) and landscape (*Left Rail*).
+- **JavaScript (`static/app.js`)** manages interactive canvas editors (pen strokes, signatures, crop boxes, page ordering), `IndexedDB` local storage, API requests to the local Rust server, and calls to the Android native bridge.
+- On Android builds (`build_app(true)`), all static assets are embedded directly into `libpdfin_android.so` so the app runs completely offline without external servers or internet access.
 
 ---
 
-## Alur Aplikasi
+## Application Flows
 
-### 1. Alur Startup Android
-1. `MainActivity.onCreate()` memanggil fungsi JNI `startServer()` yang membuka socket TCP lokal (`127.0.0.1:0`) dengan runtime Tokio multi-thread dan server Axum (`build_app(true)`).
-2. `WebView` memuat `http://127.0.0.1:<port>/`, mendaftarkan interface `PdfinAndroid`, dan mengaktifkan `ACTION_OPEN_DOCUMENT` melalui `onShowFileChooser`.
-3. Saat pertama kali dijalankan, frontend menginisialisasi `IndexedDB` (`PdfinVault`) dan membuat dokumen panduan awal `Panduan Pdfin.pdf` jika penyimpanan masih kosong.
+### 1. Android Startup Flow
+1. `MainActivity.onCreate()` calls the JNI function `startServer()`, binding a local TCP socket (`127.0.0.1:0`) running a multi-threaded Tokio runtime and Axum server (`build_app(true)`).
+2. `WebView` loads `http://127.0.0.1:<port>/`, registers the `PdfinAndroid` JavaScript interface, and handles `ACTION_OPEN_DOCUMENT` file picking via `onShowFileChooser`.
+3. On first launch, the frontend initializes `IndexedDB` (`PdfinVault`) and seeds the starter guide document `Panduan Pdfin.pdf` if the vault is empty.
 
-### 2. Alur Pemrosesan Alat (Tool Flow)
-1. **Picker Stage**: Pengguna memilih file dari `File Tersimpan di Pdfin` (`IndexedDB`) atau dari penyimpanan perangkat (`<input type="file">`).
-2. **Inspect & Prepare**: Frontend memanggil `/api/inspect` untuk membaca jumlah halaman dan `/api/preview` untuk merender pratinjau halaman menggunakan `hayro`.
-3. **Options / Visual Workspace**: Pengguna mengatur parameter (atau berinteraksi di workspace visual `Edit PDF`, `Sign PDF`, `Crop PDF`, `Organize PDF`).
-4. **Execute & Save**: Frontend mengirim `FormData` ke endpoint Rust (`/api/pdf/...`, `/api/convert/...`, atau `/api/image/...`). Hasil dikembalikan sebagai blob biner, otomatis tersimpan ke `IndexedDB` folder `processed` (bila auto-save aktif), dan siap dibuka di Viewer, diunduh ke `Downloads/Pdfin`, dibagikan lewat Android Share Sheet, atau di-*chain* ke alat lain.
+### 2. Tool Processing Flow
+1. **Picker Stage**: Users select files from the local vault (`PdfinVault`) or from device storage (`<input type="file">`).
+2. **Inspect & Prepare**: The frontend calls `/api/inspect` to read page counts and `/api/preview` to render page previews via `hayro`.
+3. **Options / Visual Workspace**: Users configure parameters (or interact with visual workspaces for `Edit PDF`, `Sign PDF`, `Crop PDF`, and `Organize PDF`).
+4. **Execute & Save**: The frontend posts `FormData` to the corresponding Rust endpoint (`/api/pdf/...`, `/api/convert/...`, or `/api/image/...`). The returned binary blob is saved automatically to the `processed` folder in `IndexedDB` (when auto-save is enabled) and can be opened in the Viewer, saved to `Downloads/Pdfin`, shared via the Android Share Sheet, or chained into another tool.
 
 ---
 
-## Daftar Alat & Endpoint API
+## Tools & API Endpoints
 
-Seluruh endpoint melayani permintaan `POST` multipart (batas 150 MB) kecuali `/api/health` (`GET`).
+All endpoints accept multipart `POST` requests (150 MB body limit) except `/api/health` (`GET`).
 
-| Kategori | Alat | Endpoint API | Modul Rust |
+| Category | Tool | API Endpoint | Rust Module |
 | :--- | :--- | :--- | :--- |
-| **Atur PDF** | Merge PDF | `/api/pdf/merge` | `src/pdf/merge.rs` |
-| | Split PDF (Rentang, Fixed, Hapus, Ekstrak Semua ZIP) | `/api/pdf/split` | `src/pdf/split.rs` |
-| | Organize PDF (Urutkan, Putar, Duplikat, Halaman Kosong, Hapus) | `/api/pdf/organize` | `src/pdf/organize.rs` |
+| **Organize PDF** | Merge PDF | `/api/pdf/merge` | `src/pdf/merge.rs` |
+| | Split PDF (Ranges, Fixed, Delete, Extract All ZIP) | `/api/pdf/split` | `src/pdf/split.rs` |
+| | Organize PDF (Reorder, Rotate, Duplicate, Blank Page, Delete) | `/api/pdf/organize` | `src/pdf/organize.rs` |
 | | Create PDF (Blank, Lined, Grid, Dotted, Markdown/HTML) | `/api/pdf/create` | `src/pdf/advanced.rs` |
-| **Optimalkan** | Compress PDF (Extreme / Recommended / Low) | `/api/pdf/compress` | `src/pdf/compress.rs` |
+| **Optimize** | Compress PDF (Extreme / Recommended / Low) | `/api/pdf/compress` | `src/pdf/compress.rs` |
 | | Repair PDF | `/api/pdf/repair` | `src/pdf/organize.rs` |
 | | OCR PDF | `/api/pdf/ocr` | `src/pdf/advanced.rs` |
-| **Ke PDF** | Image to PDF | `/api/convert/jpg-to-pdf` | `src/pdf/images.rs` |
+| **To PDF** | Image to PDF | `/api/convert/jpg-to-pdf` | `src/pdf/images.rs` |
 | | Word to PDF (`.docx`) | `/api/convert/word-to-pdf` | `src/pdf/office.rs` |
 | | PowerPoint to PDF (`.pptx`) | `/api/convert/pptx-to-pdf` | `src/pdf/office.rs` |
 | | Excel to PDF (`.xlsx` / `.xls`) | `/api/convert/excel-to-pdf` | `src/pdf/office.rs` |
 | | HTML / MD to PDF | `/api/convert/html-to-pdf` | `src/pdf/office.rs` |
-| **Dari PDF** | PDF to JPG / PNG | `/api/convert/pdf-to-jpg` | `src/pdf/images.rs` |
+| **From PDF** | PDF to JPG / PNG | `/api/convert/pdf-to-jpg` | `src/pdf/images.rs` |
 | | PDF to Word | `/api/convert/pdf-to-word` | `src/pdf/office.rs` |
 | | PDF to PowerPoint | `/api/convert/pdf-to-pptx` | `src/pdf/office.rs` |
 | | PDF to Excel | `/api/convert/pdf-to-excel` | `src/pdf/office.rs` |
 | | Extract TXT | `/api/convert/pdf-to-text` | `src/pdf/office.rs` |
 | | PDF to PDF/A | `/api/pdf/pdfa` | `src/pdf/advanced.rs` |
-| **Edit PDF** | Edit PDF (Teks, Sorot, Sensor Hitam, Pena) | `/api/pdf/edit` | `src/pdf/advanced.rs` |
+| **Edit PDF** | Edit PDF (Text, Highlight, Redact, Pen) | `/api/pdf/edit` | `src/pdf/advanced.rs` |
 | | Crop PDF | `/api/pdf/crop` | `src/pdf/advanced.rs` |
 | | Rotate PDF | `/api/pdf/rotate` | `src/pdf/organize.rs` |
 | | Watermark | `/api/pdf/watermark` | `src/pdf/annotate.rs` |
 | | Page Numbers | `/api/pdf/page-numbers` | `src/pdf/annotate.rs` |
-| **Keamanan** | Protect PDF | `/api/pdf/protect` | `src/pdf/security.rs` |
+| **Security** | Protect PDF | `/api/pdf/protect` | `src/pdf/security.rs` |
 | | Unlock PDF | `/api/pdf/unlock` | `src/pdf/security.rs` |
 | | Sign PDF | `/api/pdf/sign` | `src/pdf/annotate.rs` |
-| **Alat Gambar** | Compress Image | `/api/image/compress` | `src/pdf/imgtools.rs` |
+| **Image Tools** | Compress Image | `/api/image/compress` | `src/pdf/imgtools.rs` |
 | | Resize Image | `/api/image/resize` | `src/pdf/imgtools.rs` |
 | | Convert to JPG | `/api/image/convert-to-jpg` | `src/pdf/imgtools.rs` |
 | | Convert from JPG (PNG / WebP) | `/api/image/convert-from-jpg` | `src/pdf/imgtools.rs` |
-| **Utilitas Viewer** | Inspect, Render Halaman, Search Text | `/api/inspect`, `/api/preview`, `/api/pdf/search-text` | `src/pdf/inspect.rs`, `src/pdf/advanced.rs` |
+| **Viewer Utilities** | Inspect, Render Page, Search Text | `/api/inspect`, `/api/preview`, `/api/pdf/search-text` | `src/pdf/inspect.rs`, `src/pdf/advanced.rs` |
 
 ---
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 Pdfin/
-├── .cargo/config.toml              # Konfigurasi linker NDK Android (x86_64 & aarch64)
-├── Cargo.toml & Cargo.lock         # Manifest crate & dependensi Rust
+├── .cargo/config.toml              # Android NDK linker configuration (x86_64 & aarch64)
+├── Cargo.toml & Cargo.lock         # Rust crate manifest & dependencies
 ├── src/
-│   ├── lib.rs                      # Router Axum, embedded static, & JNI startServer
-│   ├── main.rs                     # Server standalone desktop (default 127.0.0.1:3000)
-│   ├── routes.rs                   # Handler multipart HTTP seluruh endpoint
-│   ├── error.rs                    # Tipe error & respons JSON
-│   ├── tests.rs                    # Integration & unit tests Rust
-│   └── pdf/                        # Modul mesin pemroses dokumen & gambar
+│   ├── lib.rs                      # Axum router, embedded static assets, & JNI startServer
+│   ├── main.rs                     # Standalone desktop server (default 127.0.0.1:3000)
+│   ├── routes.rs                   # Multipart HTTP handlers for all endpoints
+│   ├── error.rs                    # Error types & JSON responses
+│   ├── tests.rs                    # Rust unit & integration tests
+│   └── pdf/                        # Document & image processing engine modules
 │       ├── mod.rs, inspect.rs, merge.rs, split.rs, compress.rs
 │       ├── organize.rs, annotate.rs, security.rs, images.rs
 │       ├── imgtools.rs, office.rs, advanced.rs
 ├── static/
-│   ├── index.html                  # Markup SPA seluruh halaman & modal
-│   ├── styles.css                  # Desain Material 3, Light/Dark, & responsif
-│   ├── app.js                      # State, IndexedDB, workspace editor, API client
-│   └── icon.png                    # Ikon utama aplikasi Pdfin
+│   ├── index.html                  # SPA markup for all views and modals
+│   ├── styles.css                  # Material 3, Light/Dark, and responsive layout styles
+│   ├── app.js                      # State, IndexedDB vault, editor workspaces, API client
+│   └── icon.png                    # Main Pdfin app icon
 ├── android/
-│   ├── AndroidManifest.xml         # Manifest package com.pdfin.app
-│   ├── build_apk.ps1               # Skrip build APK (aapt2, javac, d8, zipalign, apksigner)
-│   ├── ic_launcher_source.png      # Sumber ikon launcher resolusi tinggi
-│   ├── res/                        # Adaptive icon & mipmap mdpi-xxxhdpi
+│   ├── AndroidManifest.xml         # App manifest (package com.pdfin.app)
+│   ├── build_apk.ps1               # APK build script (aapt2, javac, d8, zipalign, apksigner)
+│   ├── ic_launcher_source.png      # High-res launcher icon source
+│   ├── res/                        # Adaptive icons & mdpi-xxxhdpi mipmaps
 │   └── src/com/pdfin/app/MainActivity.java
-└── docs/screenshots/               # Screenshot aplikasi untuk dokumentasi
+└── docs/screenshots/               # App screenshots for documentation
 ```
 
 ---
 
-## Cara Menjalankan & Build
+## Running & Building
 
-### 1. Menjalankan Versi Server Lokal (Desktop / Browser)
+### 1. Run Standalone Server (Desktop / Browser)
 ```bash
 cargo run
 ```
-Aplikasi dapat diakses di `http://127.0.0.1:3000` (atau atur variabel lingkungan `PORT`).
+Open `http://127.0.0.1:3000` in your browser (or customize via the `PORT` environment variable).
 
-### 2. Menjalankan Unit & Integration Test
+### 2. Run Unit & Integration Tests
 ```bash
 cargo test
 ```
 
-### 3. Build APK Android
-Pastikan target Rust Android (`x86_64-linux-android` / `aarch64-linux-android`), Android NDK, Android SDK, dan JDK 21 tersedia (sesuaikan jalur SDK di `.cargo/config.toml` dan `android/build_apk.ps1`):
+### 3. Build Android APK
+Ensure the Rust Android targets (`x86_64-linux-android` / `aarch64-linux-android`), Android NDK, Android SDK, and JDK 21 are installed (adjust SDK paths in `.cargo/config.toml` and `android/build_apk.ps1` if needed):
 
 ```powershell
-# Compile shared library Android
+# Compile Android shared library
 cargo build --release --target x86_64-linux-android --lib
 
-# Kemas & tandatangani APK (output: target/pdfin.apk)
+# Package & sign APK (output: target/pdfin.apk)
 powershell -ExecutionPolicy Bypass -File android/build_apk.ps1
 ```
